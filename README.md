@@ -1,12 +1,12 @@
 # End Recoverd
 
-> **4 new End biomes · 8 new structures to explore · vanilla End Cities restored**
-> A small End update for **Minecraft 26.2** that runs on top of **Endercon 3.3**. No mods needed.
+> **4 new End biomes · 8 new structures to explore · End Cities enabled in the new biomes**
+> A small End update for **Minecraft Java 26.3** that runs on top of **Endercon 4.2**. No mods needed.
 
 ## IMPORTANT
 
-- **ENDERCON 4.0 IS REQUIRED.** This data pack does not work on its own.
-- Download Endercon [here](https://modrinth.com/datapack/endercon/version/3.3).
+- **ENDERCON 4.2 IS REQUIRED.** This data pack does not work on its own.
+- Download Endercon [here](https://modrinth.com/datapack/endercon/version/9hsYIkPV).
 - Enable **Endercon first**, then End Recoverd, and put End Recoverd **above** Endercon in the list of selected data packs.
 - Use it in a **new world** (or in End chunks that have not been generated yet). See [Installation](#installation).
 - This Datapack is partly made with help of AI so you can use it with the amazing Endercon Datapack.
@@ -18,7 +18,7 @@
 - **4 new biomes** in the End, each with its own ground, plants, atmosphere, music and particles
 - A total of **8 new structures** to explore (**2 per biome**)
 - Every structure contains a chest (see the [loot table overview](#structures-and-loot))
-- **Vanilla End Cities are back.** Endercon empties the End City structure set (it is meant for a mod), so End Recoverd restores it and allows cities in the new biomes
+- **End Cities also spawn in the new biomes.** End Recoverd adds its biome IDs to the End City biome tag and defines an End City placement set
 - Works together with Endercon's terrain: **crazy generation** and new places to find
 - 4 of the 8 structures are **hand-built** by the author
 
@@ -169,7 +169,7 @@ All loot tables live in `data/endrecoverd/loot_table/` and can be tweaked: chang
 
 ## Installation
 
-1. Download **[Endercon 4.0](https://modrinth.com/datapack/endercon)** and **End Recoverd**.
+1. Download **[Endercon 4.2](https://modrinth.com/datapack/endercon/version/9hsYIkPV)** and **End Recoverd**.
 2. Put both `.zip` files in the `datapacks` folder of your world, or add them in the data pack screen when you create a world (**More → Data Packs**).
 3. Enable **Endercon first** and confirm.
 4. Enable **End Recoverd** and make sure it is **above** Endercon in the *Selected* list. If you enable End Recoverd first, Minecraft shows *"Data pack validation failed!"*.
@@ -179,8 +179,8 @@ All loot tables live in `data/endrecoverd/loot_table/` and can be tweaked: chang
 
 | | |
 |---|---|
-| Minecraft | **26.3** (pack format 121) |
-| Required data pack | **Endercon 4.0** |
+| Minecraft | **Java 26.3** (data pack format 121.0) |
+| Required data pack | **Endercon 4.2** |
 | Mods | **None** |
 
 ### Finding the biomes and structures
@@ -241,7 +241,7 @@ End Recoverd is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/lic
 Requires and builds on [Endercon](https://modrinth.com/datapack/endercon) by Walls
 (CC BY-NC-SA 4.0). Endercon itself is **not** included in this repository.
 
-Changes made to Endercon 4.0 files:
+Changes made to Endercon 4.2 files:
 - `data/minecraft/dimension/the_end.json`: the cells of the vanilla End biomes are split
   into five cells to add the four End Recoverd biomes.
 - `data/minecraft/worldgen/noise_settings/end.json`: temperature and vegetation noise scale
