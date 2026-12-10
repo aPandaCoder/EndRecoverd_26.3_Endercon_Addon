@@ -172,8 +172,9 @@ All loot tables live in `data/endrecoverd/loot_table/` and can be tweaked: chang
 1. Download **[Endercon 4.2](https://modrinth.com/datapack/endercon/version/9hsYIkPV)** and **End Recoverd**.
 2. Put both `.zip` files in the `datapacks` folder of your world, or add them in the data pack screen when you create a world (**More → Data Packs**).
 3. Enable **Endercon first** and confirm.
-4. Enable **End Recoverd** and make sure it is **above** Endercon in the *Selected* list. If you enable End Recoverd first, Minecraft shows *"Data pack validation failed!"*.
-5. Create a **new world**. Only End chunks that have not been generated yet get the new biomes.
+4. Enable **End Recoverd** and make sure it has **higher priority** than Endercon (above it in the *Selected* list). End Recoverd must load after Endercon so its End biome and city-placement overrides win.
+5. To check or correct the order, run `/datapack list enabled`; if needed, run `/datapack enable <End Recoverd ID> after <Endercon ID>` using the IDs shown by the first command.
+6. Create a **new world**. New biomes and the reduced End City frequency only affect chunks generated after both packs are enabled.
 
 ### Requirements
 
@@ -211,8 +212,9 @@ Template names: `crystal_shrine`, `crystal_ruin`, `overgrown_ruin`, `moss_garden
 | Problem | Cause / fix |
 |---|---|
 | *"Data pack validation failed!"* | Endercon is not enabled, or End Recoverd was enabled before Endercon. Enable Endercon first, then End Recoverd. Check the version of both packs, and open `logs/latest.log` for the exact error. |
-| I do not see the new biomes | You are probably in an existing world, or in chunks that were already generated. Use a new world and fly to unexplored land. |
-| `locate` says it cannot find the biome | Run it as `/execute in minecraft:the_end run locate biome ...`, and make sure the data pack is above Endercon. |
+| I do not see the new biomes | Run `/datapack list enabled` and make sure End Recoverd loads after Endercon (see [Installation](#installation)). Then use a new world or unexplored End chunks. |
+| End Cities are still too common | Make sure End Recoverd loads after Endercon. The reduced frequency only affects newly generated End chunks; existing cities are not removed. |
+| `locate` says it cannot find the biome | Run it as `/execute in minecraft:the_end run locate biome ...`, and check that both packs are enabled with End Recoverd loaded after Endercon. |
 | The biomes are everywhere / too rare | The patch size and amount depend on Endercon's terrain and noise. Ask the author for a different threshold. |
 | Warnings about `endercon:...` in VS Code / Spyglass | Not a bug: Spyglass only sees the folder you opened. Open a folder that contains both Endercon and End Recoverd. |
 
@@ -221,6 +223,7 @@ Template names: `crystal_shrine`, `crystal_ruin`, `overgrown_ruin`, `moss_garden
 ## Customizing
 
 - **Structure rarity:** edit the `rarity_filter` `chance` in `data/endrecoverd/worldgen/placed_feature/<structure>.json` (higher = rarer).
+- **End City rarity:** increase `spacing` in `data/minecraft/worldgen/structure_set/end_cities.json` (default: 40; higher = rarer).
 - **Rotation:** in `worldgen/feature/<structure>.json`, add or remove `rotations` in the template data (`none`, `clockwise_90`, `180`, `counterclockwise_90`). Leave the field out for all four.
 - **Loot:** change the files in `data/endrecoverd/loot_table/`.
 - **Your own structures:** save one with a Structure Block as `endrecoverd:<name>`, copy the `.nbt` from `generated/endrecoverd/structure/` to `data/endrecoverd/structure/`, then add a `feature`, a `placed_feature` and add it to a biome in the `surface_structures` step (after `minecraft:end_gateway_return`).
