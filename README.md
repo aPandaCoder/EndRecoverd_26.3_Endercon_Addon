@@ -7,7 +7,7 @@
 
 - **ENDERCON 4.2 IS REQUIRED.** This data pack does not work on its own.
 - Download Endercon [here](https://modrinth.com/datapack/endercon/version/9hsYIkPV).
-- Enable **Endercon first**, then End Recoverd, and put End Recoverd **above** Endercon in the list of selected data packs.
+- Enable **Endercon first**, then End Recoverd, and put End Recoverd **above** Endercon in the list of selected data packs. Or disable first the datapack with `/datapack disable file/EndRecoverd_26.3-v1.4.zip` and type then `/datapack enable "file/EndRecoverd_26.3-v1.4.zip" after "file/Endercon-4.2.zip"`
 - Use it in a **new world** (or in End chunks that have not been generated yet). See [Installation](#installation).
 - This Datapack is partly made with help of AI so you can use it with the amazing Endercon Datapack.
 - I just made it for my server so we can have both things and made it public so you can try it for yourself.
@@ -173,7 +173,7 @@ All loot tables live in `data/endrecoverd/loot_table/` and can be tweaked: chang
 2. Put both `.zip` files in the `datapacks` folder of your world, or add them in the data pack screen when you create a world (**More → Data Packs**).
 3. Enable **Endercon first** and confirm.
 4. Enable **End Recoverd** and make sure it has **higher priority** than Endercon (above it in the *Selected* list). End Recoverd must load after Endercon so its End biome and city-placement overrides win.
-5. To check or correct the order, run `/datapack list enabled`; if needed, run `/datapack enable <End Recoverd ID> after <Endercon ID>` using the IDs shown by the first command.
+5. To check or correct the order, run `/datapack list enabled`; if needed, run `/datapack enable "file/EndRecoverd_26.3-v1.4.zip" after "file/Endercon-4.2.zip"` using the IDs shown by the first command.
 6. Create a **new world**. New biomes and the reduced End City frequency only affect chunks generated after both packs are enabled.
 
 ### Requirements
